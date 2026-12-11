@@ -12,7 +12,6 @@ jq = "latest"
 
 [dotfiles]
 "~/.config/opencode/opencode.json" = { source = "opencode/opencode.json" }
-"~/.config/opencode/AGENTS.md" = { source = "opencode/AGENTS.md" }
 
 [bootstrap.mise_shell_activate]
 bash = true

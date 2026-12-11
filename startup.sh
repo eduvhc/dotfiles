@@ -28,13 +28,12 @@ command -v git >/dev/null 2>&1 || {
   exit 1
 }
 
-# Keep a copy of files this repo replaces on the first run.
-for f in "$HOME/.config/opencode/opencode.json" "$HOME/.config/opencode/AGENTS.md"; do
-  if [ -f "$f" ] && [ ! -L "$f" ]; then
-    say "Backing up $f"
-    cp "$f" "$f.bak"
-  fi
-done
+# Keep a copy of the file this repo replaces on the first run.
+f="$HOME/.config/opencode/opencode.json"
+if [ -f "$f" ] && [ ! -L "$f" ]; then
+  say "Backing up $f"
+  cp "$f" "$f.bak"
+fi
 
 # 2. Adopt this repo as the global mise config, or update an existing checkout.
 REPO="${DOTFILES_REPO:-}"

@@ -11,7 +11,7 @@ step checks before it changes anything.
 - Installs Zed and Claude Code with their vendor installers when absent.
 - Signs in to GitHub and sets the git identity when they are missing.
 - Fetches the OpenCode skills from upstream at pinned commits (see `skills.txt`).
-- Symlinks the OpenCode config and global `AGENTS.md`.
+- Symlinks the OpenCode config.
 
 ## New machine
 
@@ -30,7 +30,6 @@ git clone https://github.com/eduvhc/dotfiles.git ~/.config/mise
 Then:
 
 ```sh
-gh auth login
 opencode        # /connect to a provider
 claude          # sign in
 exec $SHELL     # load mise activation
@@ -80,11 +79,9 @@ config.toml              global mise config (tools, dotfiles)
 startup.sh               new-machine entry point
 skills.txt               skill sources, pinned commits, optional subset
 custom-tools.txt         tools with vendor installers
-opencode/                OpenCode config + global instructions
+opencode/                OpenCode config
 scripts/install-skills.sh
 scripts/install-custom.sh
-licenses/                upstream licenses
-THIRD-PARTY.md           sources and pinned commits
 ```
 
 `service.json` (the OpenCode server password) is generated on each machine and
