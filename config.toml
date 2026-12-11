@@ -1,0 +1,26 @@
+# Machine setup for macOS + Linux.
+# Apply with ./startup.sh (installs mise first) or `mise bootstrap`.
+# mise only changes what differs, so re-running is safe.
+
+[tools]
+node = "24"
+rust = "stable"
+gh = "latest"
+opencode = "latest"
+ripgrep = "latest"
+jq = "latest"
+
+[dotfiles]
+"~/.config/opencode/opencode.json" = { source = "opencode/opencode.json" }
+"~/.config/opencode/AGENTS.md" = { source = "opencode/AGENTS.md" }
+
+[bootstrap.mise_shell_activate]
+bash = true
+zsh = true
+
+[tasks.bootstrap]
+description = "Install vendor tools and OpenCode skills"
+run = [
+  'sh "$HOME/.config/mise/scripts/install-custom.sh"',
+  'sh "$HOME/.config/mise/scripts/install-skills.sh"',
+]
