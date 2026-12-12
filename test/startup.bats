@@ -10,7 +10,7 @@ setup() {
 #!/bin/sh
 printf '%s\n' "$*" >>"$MISE_CALLS"
 case "$*" in
-  "activate bash --shims") printf 'export PATH="%s:$PATH"\n' "$HOME/.local/share/mise/shims" ;;
+  "activate bash --shims") printf 'export PATH="%s/shims:$PATH"\n' "${MISE_DATA_DIR:-$HOME/.local/share/mise}" ;;
 esac
 EOF
   chmod +x "$H/.local/bin/mise"
@@ -20,6 +20,7 @@ EOF
 
 run_startup() {
   run env -i HOME="$H" TERM=dumb MISE_CALLS="$MISE_CALLS" \
+    MISE_DATA_DIR="${MISE_DATA_DIR:-}" \
     DOTFILES_REPO=eduvhc/dotfiles \
     PATH="$H/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
     sh "$ROOT/startup.sh"
@@ -27,8 +28,9 @@ run_startup() {
 
 @test "fresh run configures git from the gh that bootstrap installed" {
   # gh only lands on PATH as a mise shim, after `mise bootstrap` created it.
-  mkdir -p "$H/.local/share/mise/shims"
-  cat >"$H/.local/share/mise/shims/gh" <<'EOF'
+  export MISE_DATA_DIR="$BATS_TEST_TMPDIR/data"
+  mkdir -p "$MISE_DATA_DIR/shims"
+  cat >"$MISE_DATA_DIR/shims/gh" <<'EOF'
 #!/bin/sh
 case "$*" in
   *"auth status"*) exit 0 ;;
@@ -37,7 +39,7 @@ case "$*" in
   *) exit 0 ;;
 esac
 EOF
-  chmod +x "$H/.local/share/mise/shims/gh"
+  chmod +x "$MISE_DATA_DIR/shims/gh"
 
   run_startup
   [ "$status" -eq 0 ]
