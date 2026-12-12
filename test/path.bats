@@ -11,8 +11,8 @@ setup() {
 #!/bin/sh
 printf 'export PATH="%s:$PATH"\n' "$HOME/shims"
 EOF
-  printf '#!/bin/sh\nexit 0\n' >"$H/shims/node"
-  chmod +x "$H/.local/bin/mise" "$H/shims/node"
+  printf '#!/bin/sh\nexit 0\n' >"$H/shims/dotfiles-probe"
+  chmod +x "$H/.local/bin/mise" "$H/shims/dotfiles-probe"
   cat >"$H/.bash_profile" <<'EOF'
 # >>> mise:activate >>> managed by mise — do not edit between markers
 eval "$(mise activate bash --shims)"
@@ -24,7 +24,7 @@ EOF
 login_node() {
   env -i HOME="$H" TERM=dumb \
     PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-    bash -lc 'command -v node'
+    bash -lc 'command -v dotfiles-probe'
 }
 
 @test "login shell finds tools because tasks/path put ~/.local/bin on PATH" {
@@ -36,7 +36,7 @@ login_node() {
 
   run login_node
   [ "$status" -eq 0 ]
-  [ "$output" = "$H/shims/node" ]
+  [ "$output" = "$H/shims/dotfiles-probe" ]
 }
 
 @test "re-running tasks/path keeps exactly one PATH line" {
