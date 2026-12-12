@@ -1,9 +1,11 @@
 #!/bin/sh
 # Keep the generated lists in README.md in sync with config.toml and skills-lock.json.
 set -eu
-command -v mise >/dev/null 2>&1 || {
-  echo "README hook skipped: mise is not on PATH." >&2
+ROOT=$(git rev-parse --show-toplevel) || exit 0
+command -v node >/dev/null 2>&1 || {
+  echo "README hook skipped: node is not on PATH." >&2
   exit 0
 }
-mise run readme
-git add README.md
+"$ROOT/test/readme"
+node "$ROOT/tasks/readme"
+git add "$ROOT/README.md"

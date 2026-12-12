@@ -1,28 +1,49 @@
 #!/usr/bin/env node
 //MISE description="Regenerate the README lists"
 // Regenerate the generated blocks in README.md from config.toml and skills-lock.json.
-const { readFileSync, writeFileSync } = require("node:fs");
+const { execFileSync } = require("node:child_process");
+const { existsSync, readFileSync, writeFileSync } = require("node:fs");
 const { join } = require("node:path");
 
-const root = join(__dirname, "..");
+// The task file lives in the global config; the checkout being edited may be elsewhere.
+const root = (() => {
+  let top = "";
+  try {
+    top = execFileSync("git", ["rev-parse", "--show-toplevel"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch {}
+  return existsSync(join(top, "config.toml")) && existsSync(join(top, "skills-lock.json"))
+    ? top
+    : join(__dirname, "..");
+})();
 const read = (file) => readFileSync(join(root, file), "utf8");
 
 function tools() {
-  const rows = [];
+  const rows = new Map();
   let section = "";
+  let nested = "";
   for (const raw of read("config.toml").split("\n")) {
     const line = raw.trim();
     if (line.startsWith("[")) {
-      section = line;
+      const table = line.match(/^\[tools\.(?:"([^"]+)"|([^\]\s]+))\]/);
+      nested = table ? (table[1] ?? table[2]) : "";
+      section = table ? "[tools.*]" : line;
+      if (nested) rows.set(nested, "latest");
       continue;
     }
-    if (section !== "[tools]") continue;
-    const m = line.match(/^("([^"]+)"|([\w.-]+))\s*=\s*(.+)$/);
-    if (!m) continue;
-    const version = m[4].match(/^"([^"]*)"/) ?? m[4].match(/\bversion\s*=\s*"([^"]*)"/);
-    rows.push(`- \`${m[2] ?? m[3]}\` — ${version ? version[1] : "latest"}`);
+    if (section === "[tools]") {
+      const m = line.match(/^(?:"([^"]+)"|([\w.-]+))\s*=\s*(.+)$/);
+      if (!m) continue;
+      const version = m[3].match(/^"([^"]*)"/) ?? m[3].match(/\bversion\s*=\s*"([^"]*)"/);
+      rows.set(m[1] ?? m[2], version ? version[1] : "latest");
+    } else if (section === "[tools.*]" && nested) {
+      const v = line.match(/^version\s*=\s*"([^"]*)"/);
+      if (v) rows.set(nested, v[1]);
+    }
   }
-  return rows;
+  return [...rows].map(([name, version]) => `- \`${name}\` — ${version}`);
 }
 
 function skills() {

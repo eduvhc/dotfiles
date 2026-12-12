@@ -31,12 +31,20 @@ fi
 
 # 2. Adopt this repo as the global mise config, or update an existing checkout.
 REPO="${DOTFILES_REPO:-}"
-if [ -z "$REPO" ] && [ -d "$(dirname "$0")/.git" ]; then
+if [ -z "$REPO" ] && [ -f "$0" ] && [ -d "$(dirname "$0")/.git" ]; then
   REPO=$(git -C "$(dirname "$0")" remote get-url origin 2>/dev/null || true)
 fi
 
+slug() { printf '%s\n' "$1" | sed -E -e 's#^.*[:/]([^/]+/[^/]+)$#\1#' -e 's#\.git$##'; }
+
 if [ -d "$HOME/.config/mise/.git" ]; then
-  if git -C "$HOME/.config/mise" remote get-url origin >/dev/null 2>&1; then
+  have=$(git -C "$HOME/.config/mise" remote get-url origin 2>/dev/null || true)
+  if [ -n "$have" ] && [ -n "$REPO" ] && [ "$(slug "$have")" != "$(slug "$REPO")" ]; then
+    echo "~/.config/mise is $(slug "$have"), not $(slug "$REPO")." >&2
+    echo "Move it aside, then re-run this script." >&2
+    exit 1
+  fi
+  if [ -n "$have" ]; then
     say "Updating machine config"
     mise bootstrap --update --yes --force-dotfiles
   else

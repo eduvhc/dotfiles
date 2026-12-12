@@ -1,0 +1,51 @@
+#!/bin/sh
+# Check the README generator: both tool syntaxes render, an empty list is refused.
+set -eu
+ROOT=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
+T=$(mktemp -d)
+trap 'rm -rf "$T"' EXIT
+mkdir -p "$T/tasks"
+cp "$ROOT/tasks/readme" "$T/tasks/readme"
+
+cat >"$T/config.toml" <<'EOF'
+[tools]
+node = "24"
+"npm:foo" = { version = "1.2", os = ["linux"] }
+
+[tools.shellcheck]
+version = "0.10"
+
+[dotfiles]
+"~/.config/x" = { source = "x" }
+EOF
+
+cat >"$T/skills-lock.json" <<'EOF'
+{ "skills": { "demo": { "source": "a/b", "commit": "0123456789abcdef" } } }
+EOF
+
+cat >"$T/README.md" <<'EOF'
+<!-- tools:begin -->
+<!-- tools:end -->
+
+<!-- skills:begin -->
+<!-- skills:end -->
+EOF
+
+cd "$T"
+node tasks/readme >/dev/null
+for row in '`node` — 24' '`npm:foo` — 1.2' '`shellcheck` — 0.10'; do
+  grep -qF -- "$row" README.md || {
+    echo "missing row: $row" >&2
+    exit 1
+  }
+done
+grep -qF '**a/b** · `0123456`' README.md || {
+  echo "missing skill group" >&2
+  exit 1
+}
+
+printf '[dotfiles]\n' >config.toml
+if node tasks/readme >/dev/null 2>&1; then
+  echo "empty tools block was accepted" >&2
+  exit 1
+fi

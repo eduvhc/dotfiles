@@ -4,3 +4,7 @@
 set -eu
 PATH="$HOME/.local/bin:$PATH"
 command -v zed >/dev/null 2>&1 || curl -fsSL https://zed.dev/install.sh | sh
+command -v zed >/dev/null 2>&1 || {
+  echo "zed installation failed." >&2
+  exit 1
+}

@@ -16,7 +16,7 @@ curl -fsSL https://raw.githubusercontent.com/eduvhc/dotfiles/main/startup.sh \
 ```
 
 Needs `curl` and `git`. Re-running is safe: every step checks before it acts.
-Adoption stops if `~/.config/mise` already holds a config; move it aside first.
+Adoption stops if `~/.config/mise` already holds a config or another repo; move it aside first.
 
 ## What lands on the machine
 
@@ -109,6 +109,7 @@ installed outside the repo are not tracked.
 config.toml          tools, dotfiles, bootstrap graph
 skills-lock.json     skills, one pinned commit each
 tasks/               one file per task: zed, claude, hooks, skills, readme
+test/                check for the README generator
 startup.sh           new-machine entry point
 opencode/            OpenCode config
 .githooks/           pre-commit: keeps this README in sync
