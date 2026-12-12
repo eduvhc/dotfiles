@@ -9,12 +9,13 @@ command -v curl >/dev/null 2>&1 || {
   exit 1
 }
 
+export PATH="$HOME/.local/bin:$PATH"
+
 # 1. mise is the bootstrap engine; install it only when missing.
 if ! command -v mise >/dev/null 2>&1; then
   say "Installing mise"
   curl -fsSL https://mise.run | sh
 fi
-export PATH="$HOME/.local/bin:$PATH"
 
 command -v git >/dev/null 2>&1 || {
   echo "git is required. Install it, then re-run this script." >&2
