@@ -62,19 +62,20 @@ Anything mise can install lives in `config.toml` under `[tools]`, using any
 backend: `github:owner/repo`, `http:name` with a `url`, `npm:`, `pipx:`,
 `cargo:`, and so on.
 
-Tools that need a vendor installer go straight into the bootstrap task in
-`config.toml`:
+Tools that need a vendor installer are named tasks in `config.toml`:
 
 ```toml
 [tasks.bootstrap]
-run = [
-  'command -v zed || curl -fsSL https://zed.dev/install.sh | sh',
-  'command -v claude || curl -fsSL https://claude.ai/install.sh | bash',
-  'sh "$HOME/.config/mise/scripts/install-skills.sh"',
-]
+depends = ["zed", "claude", "skills"]
+
+[tasks.zed]
+description = "Install Zed"
+run = "command -v zed || curl -fsSL https://zed.dev/install.sh | sh"
 ```
 
-Add a line for each tool; `command -v` makes it idempotent.
+Add a task and list it in `depends`. `mise bootstrap` runs them after
+`[tools]`, `mise tasks` lists them, and `mise run zed` runs one directly.
+`command -v` makes each task idempotent.
 
 ## Layout
 
