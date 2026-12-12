@@ -17,7 +17,7 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     env:
-      MISE_GLOBAL_CONFIG_FILE: ${{ github.workspace }}/config.toml
+      MISE_CONFIG_DIR: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
