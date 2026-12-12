@@ -2,13 +2,15 @@
 # Restore the OpenCode skills from the repo lockfile.
 set -eu
 
+ROOT=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
+
 command -v npx >/dev/null 2>&1 || {
   echo "npx is required. Run 'mise install', then re-run." >&2
   exit 1
 }
 
 mkdir -p "$HOME/.agents"
-cp "$HOME/.config/mise/skills-lock.json" "$HOME/.agents/.skill-lock.json"
+cp "$ROOT/skills-lock.json" "$HOME/.agents/.skill-lock.json"
 npx -y skills@1.10.1 update -g -y
 
 # Impeccable's docs hardcode a project-relative path; use the skill's own dir.

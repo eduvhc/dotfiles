@@ -63,8 +63,8 @@ Needs `curl` (or `wget`) and `git`. Re-running is safe: every step checks before
 startup.sh  ─▶  mise  ─▶  [tools]  ─▶  bootstrap  ─▶  zed · claude · skills · hooks
 ```
 
-`mise bootstrap` is the engine. Declarative parts live in `config.toml`; anything
-that needs a vendor installer is a named task guarded by `command -v`.
+`mise bootstrap` is the engine. `config.toml` only declares tools and tasks;
+each task is a small script in `scripts/`, so no shell lives in the config.
 
 ## Make it yours
 
@@ -77,14 +77,15 @@ rust = "stable"
 # ...
 ```
 
-A tool that ships its own installer — add a task and list it in `depends`:
+A tool that ships its own installer — add a script and a task, then list it in
+`depends`:
 
 ```toml
 [tasks.bootstrap]
 depends = ["zed", "claude", "skills", "hooks"]
 
 [tasks.zed]
-run = "command -v zed || curl -fsSL https://zed.dev/install.sh | sh"
+file = ".config/mise/scripts/zed.sh"
 ```
 
 A skill — install with the CLI, then commit the lock:
@@ -99,8 +100,7 @@ cp ~/.agents/.skill-lock.json ~/.config/mise/skills-lock.json
 ```
 config.toml          tools, dotfiles, tasks
 skills-lock.json     skills, one pinned commit each
-scripts/readme.mjs   regenerates the two lists above
-scripts/skills.sh    restores skills from the lockfile
+scripts/             one file per task: zed, claude, hooks, skills, readme
 startup.sh           new-machine entry point
 opencode/            OpenCode config
 .githooks/           pre-commit: keeps this README in sync

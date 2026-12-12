@@ -23,11 +23,11 @@ depends = ["zed", "claude", "skills", "hooks"]
 
 [tasks.zed]
 description = "Install Zed"
-run = "command -v zed || curl -fsSL https://zed.dev/install.sh | sh"
+file = ".config/mise/scripts/zed.sh"
 
 [tasks.claude]
 description = "Install Claude Code"
-run = "command -v claude || curl -fsSL https://claude.ai/install.sh | bash"
+file = ".config/mise/scripts/claude.sh"
 
 [tasks.skills]
 description = "Install OpenCode skills"
@@ -39,4 +39,4 @@ file = ".config/mise/scripts/readme.mjs"
 
 [tasks.hooks]
 description = "Enable the repo's git hooks"
-run = '[ -d ~/.config/mise/.git ] && git -C ~/.config/mise config core.hooksPath .githooks || true'
+file = ".config/mise/scripts/hooks.sh"
