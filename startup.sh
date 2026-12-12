@@ -4,22 +4,15 @@ set -eu
 
 say() { printf '\n==> %s\n' "$*"; }
 
-# Download and run a script with curl or wget.
-fetch_run() { # url shell
-  if command -v curl >/dev/null 2>&1; then
-    curl -fsSL "$1" | "$2"
-  elif command -v wget >/dev/null 2>&1; then
-    wget -qO- "$1" | "$2"
-  else
-    echo "Need curl or wget." >&2
-    exit 1
-  fi
+command -v curl >/dev/null 2>&1 || {
+  echo "curl is required." >&2
+  exit 1
 }
 
 # 1. mise is the bootstrap engine; install it only when missing.
 if ! command -v mise >/dev/null 2>&1; then
   say "Installing mise"
-  fetch_run https://mise.run sh
+  curl -fsSL https://mise.run | sh
 fi
 export PATH="$HOME/.local/bin:$PATH"
 

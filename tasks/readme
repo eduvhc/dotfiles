@@ -12,11 +12,15 @@ function tools() {
   let section = "";
   for (const raw of read("config.toml").split("\n")) {
     const line = raw.trim();
-    if (line.startsWith("[")) section = line;
-    else if (section === "[tools]") {
-      const m = line.match(/^([\w-]+)\s*=\s*"([^"]*)"/);
-      if (m) rows.push(`- \`${m[1]}\` — ${m[2]}`);
+    if (line.startsWith("[")) {
+      section = line;
+      continue;
     }
+    if (section !== "[tools]") continue;
+    const m = line.match(/^("([^"]+)"|([\w.-]+))\s*=\s*(.+)$/);
+    if (!m) continue;
+    const version = m[4].match(/^"([^"]*)"/) ?? m[4].match(/\bversion\s*=\s*"([^"]*)"/);
+    rows.push(`- \`${m[2] ?? m[3]}\` — ${version ? version[1] : "latest"}`);
   }
   return rows;
 }
@@ -60,7 +64,12 @@ function replace(text, name, lines) {
 
 const file = join(root, "README.md");
 const before = readFileSync(file, "utf8");
-const after = replace(replace(before, "tools", tools()), "skills", skills());
+const toolsBlock = tools();
+const skillsBlock = skills();
+if (!toolsBlock.length || !skillsBlock.length) {
+  throw new Error("README.md: refusing to write an empty tools or skills block");
+}
+const after = replace(replace(before, "tools", toolsBlock), "skills", skillsBlock);
 if (after === before) {
   console.log("README.md is up to date");
 } else {

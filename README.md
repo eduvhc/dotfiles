@@ -15,7 +15,8 @@ curl -fsSL https://raw.githubusercontent.com/eduvhc/dotfiles/main/startup.sh \
   | DOTFILES_REPO=eduvhc/dotfiles sh
 ```
 
-Needs `curl` (or `wget`) and `git`. Re-running is safe: every step checks before it acts.
+Needs `curl` and `git`. Re-running is safe: every step checks before it acts.
+Adoption stops if `~/.config/mise` already holds a config; move it aside first.
 
 ## What lands on the machine
 
@@ -98,6 +99,9 @@ A skill — install with the CLI, then commit the lock:
 npx skills add <owner/repo> -g -a opencode --copy
 cp ~/.agents/.skill-lock.json ~/.config/mise/skills-lock.json
 ```
+
+Bootstrap copies `skills-lock.json` over `~/.agents/.skill-lock.json`, so skills
+installed outside the repo are not tracked.
 
 ## Layout
 
