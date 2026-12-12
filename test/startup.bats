@@ -5,10 +5,13 @@ setup() {
   ROOT="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
   H="$BATS_TEST_TMPDIR/home"
   mkdir -p "$H/.local/bin"
-  # Fake mise: records its argv and exits 0.
+  # Fake mise: records its argv, and answers shim activation like the real one.
   cat >"$H/.local/bin/mise" <<'EOF'
 #!/bin/sh
 printf '%s\n' "$*" >>"$MISE_CALLS"
+case "$*" in
+  "activate bash --shims") printf 'export PATH="%s:$PATH"\n' "$HOME/.local/share/mise/shims" ;;
+esac
 EOF
   chmod +x "$H/.local/bin/mise"
   export MISE_CALLS="$BATS_TEST_TMPDIR/mise.calls"
