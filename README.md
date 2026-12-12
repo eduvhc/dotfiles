@@ -29,6 +29,7 @@ Adoption stops if `~/.config/mise` already holds a config or another repo; move 
 - `opencode` — latest
 - `ripgrep` — latest
 - `jq` — latest
+- `bats` — latest
 <!-- tools:end -->
 
 `zed` and `claude` come from their vendor installers, not mise. On Debian/Ubuntu,
@@ -109,8 +110,8 @@ installed outside the repo are not tracked.
 ```
 config.toml          tools, dotfiles, bootstrap graph
 skills-lock.json     skills, one pinned commit each
-tasks/               one file per task: zed, claude, hooks, skills, readme
-test/                check for the README generator
+tasks/               one file per task: path, zed, claude, hooks, skills, readme, test
+test/                bats regression tests + README generator check
 startup.sh           new-machine entry point
 opencode/            OpenCode config
 .githooks/           pre-commit: keeps this README in sync

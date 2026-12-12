@@ -60,6 +60,9 @@ else
   mise bootstrap --adopt "$REPO" --yes --force-dotfiles
 fi
 
+# mise installed the tools as shims; make them visible to the rest of this run.
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+
 # 3. Sign in and set the git identity, so `gh repo create` works right away.
 if command -v gh >/dev/null 2>&1 && ! gh auth status >/dev/null 2>&1; then
   if [ -r /dev/tty ] && [ -t 1 ]; then

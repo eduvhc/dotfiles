@@ -9,6 +9,7 @@ gh = "latest"
 opencode = "latest"
 ripgrep = "latest"
 jq = "latest"
+bats = "latest"
 
 [bootstrap.packages]
 "apt:build-essential" = "latest"
@@ -22,5 +23,5 @@ zsh = true
 
 [tasks.bootstrap]
 description = "Set up this machine"
-depends = ["zed", "claude", "skills", "hooks"]
+depends = ["path", "zed", "claude", "skills", "hooks"]
 

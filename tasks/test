@@ -1,0 +1,7 @@
+#!/bin/sh
+#MISE description="Run the test suite"
+# README generator test (plain sh) plus the bats regression suite.
+set -eu
+ROOT=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
+"$ROOT/test/readme"
+exec bats "$ROOT/test"

@@ -1,0 +1,16 @@
+#!/bin/sh
+#MISE description="Put ~/.local/bin on PATH before mise activation"
+# WSL starts a login shell: its profile runs `mise activate` before ~/.local/bin
+# is on PATH, so mise cannot find itself. Add the path ahead of the marker block.
+set -eu
+
+line='export PATH="$HOME/.local/bin:$PATH"'
+for f in "$HOME/.bash_profile" "$HOME/.zprofile"; do
+  [ -f "$f" ] || continue
+  # Already first, so the activation below can find mise.
+  head -n 1 "$f" | grep -qF 'export PATH="$HOME/.local/bin' && continue
+  tmp=$(mktemp)
+  { printf '%s\n' "$line"; cat "$f"; } >"$tmp"
+  cat "$tmp" >"$f" # through a symlink, so the link survives
+  rm -f "$tmp"
+done
