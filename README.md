@@ -19,17 +19,48 @@ Needs `curl` (or `wget`) and `git`. Re-running is safe: every step checks before
 
 ## What lands on the machine
 
-| Layer | Included |
-| :-- | :-- |
-| **Tools** | Node 24 · Rust · gh · ripgrep · jq · OpenCode · Zed · Claude Code |
-| **Shell** | mise activation for `bash` and `zsh` |
-| **OpenCode** | config with guarded permissions; `service.json` stays local |
-| **Skills** | 44 skills restored at pinned commits from `skills-lock.json` |
+**Tools** installed by mise:
+
+<!-- tools:begin -->
+- `node` — 24
+- `rust` — stable
+- `gh` — latest
+- `opencode` — latest
+- `ripgrep` — latest
+- `jq` — latest
+<!-- tools:end -->
+
+`zed` and `claude` come from their vendor installers, not mise.
+
+**Shell** — mise activation for `bash` and `zsh`, so every shell picks the right versions.
+
+**OpenCode** — config with guarded permissions; `service.json` stays local.
+
+**Skills** — restored at pinned commits into `~/.agents/skills`:
+
+<!-- skills:begin -->
+- **cloudflare/security-audit-skill** · `b76cf16` · 1
+  `security-audit`
+- **mattpocock/skills** · `26fa27a` · 27
+  `ask-matt` `code-review` `codebase-design` `diagnosing-bugs` `domain-modeling` `grill-me`
+  `grill-with-docs` `grilling` `handoff` `implement` `implement-spec`
+  `improve-codebase-architecture` `pr` `prototype` `research` `retro`
+  `setup-matt-pocock-skills` `tdd` `teach` `to-questionnaire` `to-spec` `to-tickets`
+  `triage` `wait-what` `wayfinder` `wizard` `writing-for-agents`
+- **obra/superpowers** · `22f0b46` · 15
+  `brainstorming` `diagnosing-superpowers` `dispatching-parallel-agents` `executing-plans`
+  `finishing-a-development-branch` `receiving-code-review` `requesting-code-review`
+  `subagent-driven-development` `systematic-debugging` `test-driven-development`
+  `using-git-worktrees` `using-superpowers` `verification-before-completion` `writing-plans`
+  `writing-skills`
+- **pbakaus/impeccable** · `8693e5f` · 1
+  `impeccable`
+<!-- skills:end -->
 
 ## How it works
 
 ```
-startup.sh  ─▶  mise  ─▶  [tools]  ─▶  bootstrap  ─▶  zed · claude · skills
+startup.sh  ─▶  mise  ─▶  [tools]  ─▶  bootstrap  ─▶  zed · claude · skills · hooks
 ```
 
 `mise bootstrap` is the engine. Declarative parts live in `config.toml`; anything
@@ -50,7 +81,7 @@ A tool that ships its own installer — add a task and list it in `depends`:
 
 ```toml
 [tasks.bootstrap]
-depends = ["zed", "claude", "skills"]
+depends = ["zed", "claude", "skills", "hooks"]
 
 [tasks.zed]
 run = "command -v zed || curl -fsSL https://zed.dev/install.sh | sh"
@@ -66,11 +97,17 @@ cp ~/.agents/.skill-lock.json ~/.config/mise/skills-lock.json
 ## Layout
 
 ```
-config.toml        tools, dotfiles, tasks
-startup.sh         new-machine entry point
-skills-lock.json   skills, one pinned commit each
-opencode/          OpenCode config
+config.toml          tools, dotfiles, tasks
+skills-lock.json     skills, one pinned commit each
+scripts/readme.mjs   regenerates the two lists above
+scripts/skills.sh    restores skills from the lockfile
+startup.sh           new-machine entry point
+opencode/            OpenCode config
+.githooks/           pre-commit: keeps this README in sync
 ```
+
+`mise run readme` regenerates the tool and skill lists; the pre-commit hook runs
+it for you and stages the result.
 
 ## After the first run
 

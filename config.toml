@@ -19,7 +19,7 @@ zsh = true
 
 [tasks.bootstrap]
 description = "Set up this machine"
-depends = ["zed", "claude", "skills"]
+depends = ["zed", "claude", "skills", "hooks"]
 
 [tasks.zed]
 description = "Install Zed"
@@ -31,16 +31,12 @@ run = "command -v claude || curl -fsSL https://claude.ai/install.sh | bash"
 
 [tasks.skills]
 description = "Install OpenCode skills"
-run = [
-  'mkdir -p "$HOME/.agents" && cp "$HOME/.config/mise/skills-lock.json" "$HOME/.agents/.skill-lock.json"',
-  'npx -y skills@1.10.1 update -g -y',
-  '''
-D="$HOME/.agents/skills/impeccable"
-[ -d "$D" ] || exit 0
-find "$D" -type f \( -name '*.md' -o -name '*.toml' \) | while IFS= read -r f; do
-  sed -e 's|\.opencode/skills/impeccable/scripts|<skill-base-dir>/scripts|g' \
-      -e 's|\.agents/skills/impeccable/scripts|<skill-base-dir>/scripts|g' \
-      "$f" >"$f.tmp" && mv "$f.tmp" "$f"
-done
-''',
-]
+file = ".config/mise/scripts/skills.sh"
+
+[tasks.readme]
+description = "Regenerate the README lists"
+file = ".config/mise/scripts/readme.mjs"
+
+[tasks.hooks]
+description = "Enable the repo's git hooks"
+run = '[ -d ~/.config/mise/.git ] && git -C ~/.config/mise config core.hooksPath .githooks || true'

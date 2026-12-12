@@ -1,0 +1,5 @@
+#!/bin/sh
+# Keep the generated lists in README.md in sync with config.toml and skills-lock.json.
+set -eu
+mise run readme
+git add README.md
