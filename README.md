@@ -10,7 +10,7 @@ step checks before it changes anything.
 - Installs Node 24, Rust, gh, OpenCode, ripgrep, and jq with mise.
 - Installs Zed and Claude Code with their vendor installers when absent.
 - Signs in to GitHub and sets the git identity when they are missing.
-- Fetches the OpenCode skills from upstream at pinned commits (see `skills.txt`).
+- Restores the OpenCode skills at pinned commits from `skills-lock.json`.
 - Symlinks the OpenCode config.
 
 ## New machine
@@ -44,17 +44,22 @@ mise bootstrap --update --yes
 Preview first with `mise bootstrap --dry-run`; check state with
 `mise bootstrap status`.
 
-## Adding skills
+## Skills
 
-Edit `skills.txt`, one source per line:
+[`skills`](https://skills.sh) owns the install; this repo only carries its
+lockfile. `mise run skills` copies `skills-lock.json` to
+`~/.agents/.skill-lock.json` and runs `skills update -g`, which restores every
+skill at the pinned commit into `~/.agents/skills` (where OpenCode finds it).
 
+Add or update skills with the CLI, then store the new lockfile:
+
+```sh
+npx skills add <owner/repo> -g -a opencode --copy
+cp ~/.agents/.skill-lock.json ~/.config/mise/skills-lock.json
 ```
-<owner/repo>@<commit> [skill ...]
-```
 
-No skill names installs everything in the repo. Re-run
-`./scripts/install-skills.sh` (or `mise bootstrap`) to apply. Removed entries
-are not pruned; use `npx skills remove -g -s <name>` for that.
+Commit `skills-lock.json`. `skills update -g` alone never moves a pinned
+commit; re-add the source to pick up new upstream changes.
 
 ## Custom tools
 
@@ -82,9 +87,8 @@ Add a task and list it in `depends`. `mise bootstrap` runs them after
 ```
 config.toml              global mise config (tools, dotfiles, tasks)
 startup.sh               new-machine entry point
-skills.txt               skill sources, pinned commits, optional subset
+skills-lock.json         skills to restore, one pinned commit per skill
 opencode/                OpenCode config
-scripts/install-skills.sh
 ```
 
 `service.json` (the OpenCode server password) is generated on each machine and
