@@ -1,4 +1,5 @@
 #!/bin/sh
+#MISE description="Install Claude Code"
 # Install Claude Code with its vendor script unless it is already on PATH.
 set -eu
 PATH="$HOME/.local/bin:$PATH"

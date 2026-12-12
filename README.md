@@ -64,7 +64,7 @@ startup.sh  ─▶  mise  ─▶  [tools]  ─▶  bootstrap  ─▶  zed · cla
 ```
 
 `mise bootstrap` is the engine. `config.toml` only declares tools and tasks;
-each task is a small script in `tasks/`, so no shell lives in the config.
+every task is an executable file in `tasks/`, so no shell lives in the config.
 
 ## Make it yours
 
@@ -77,15 +77,19 @@ rust = "stable"
 # ...
 ```
 
-A tool that ships its own installer — add a script and a task, then list it in
-`depends`:
+A tool that ships its own installer — drop a file in `tasks/`, then list its
+name in `depends`:
+
+```sh
+# tasks/foo
+#!/bin/sh
+#MISE description="Install foo"
+command -v foo || curl -fsSL https://example.com/install.sh | sh
+```
 
 ```toml
 [tasks.bootstrap]
 depends = ["zed", "claude", "skills", "hooks"]
-
-[tasks.zed]
-file = ".config/mise/tasks/zed.sh"
 ```
 
 A skill — install with the CLI, then commit the lock:
@@ -98,7 +102,7 @@ cp ~/.agents/.skill-lock.json ~/.config/mise/skills-lock.json
 ## Layout
 
 ```
-config.toml          tools, dotfiles, tasks
+config.toml          tools, dotfiles, bootstrap graph
 skills-lock.json     skills, one pinned commit each
 tasks/               one file per task: zed, claude, hooks, skills, readme
 startup.sh           new-machine entry point

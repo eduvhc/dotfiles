@@ -1,10 +1,10 @@
 #!/usr/bin/env node
+//MISE description="Regenerate the README lists"
 // Regenerate the generated blocks in README.md from config.toml and skills-lock.json.
-import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+const { readFileSync, writeFileSync } = require("node:fs");
+const { join } = require("node:path");
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const root = join(__dirname, "..");
 const read = (file) => readFileSync(join(root, file), "utf8");
 
 function tools() {

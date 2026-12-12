@@ -1,4 +1,5 @@
 #!/bin/sh
+#MISE description="Install OpenCode skills"
 # Restore the OpenCode skills from the repo lockfile.
 set -eu
 

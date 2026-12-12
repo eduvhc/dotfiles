@@ -21,22 +21,3 @@ zsh = true
 description = "Set up this machine"
 depends = ["zed", "claude", "skills", "hooks"]
 
-[tasks.zed]
-description = "Install Zed"
-file = ".config/mise/tasks/zed.sh"
-
-[tasks.claude]
-description = "Install Claude Code"
-file = ".config/mise/tasks/claude.sh"
-
-[tasks.skills]
-description = "Install OpenCode skills"
-file = ".config/mise/tasks/skills.sh"
-
-[tasks.readme]
-description = "Regenerate the README lists"
-file = ".config/mise/tasks/readme.mjs"
-
-[tasks.hooks]
-description = "Enable the repo's git hooks"
-file = ".config/mise/tasks/hooks.sh"
