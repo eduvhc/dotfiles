@@ -23,20 +23,20 @@ depends = ["zed", "claude", "skills", "hooks"]
 
 [tasks.zed]
 description = "Install Zed"
-file = ".config/mise/scripts/zed.sh"
+file = ".config/mise/tasks/zed.sh"
 
 [tasks.claude]
 description = "Install Claude Code"
-file = ".config/mise/scripts/claude.sh"
+file = ".config/mise/tasks/claude.sh"
 
 [tasks.skills]
 description = "Install OpenCode skills"
-file = ".config/mise/scripts/skills.sh"
+file = ".config/mise/tasks/skills.sh"
 
 [tasks.readme]
 description = "Regenerate the README lists"
-file = ".config/mise/scripts/readme.mjs"
+file = ".config/mise/tasks/readme.mjs"
 
 [tasks.hooks]
 description = "Enable the repo's git hooks"
-file = ".config/mise/scripts/hooks.sh"
+file = ".config/mise/tasks/hooks.sh"

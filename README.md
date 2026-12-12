@@ -64,7 +64,7 @@ startup.sh  ─▶  mise  ─▶  [tools]  ─▶  bootstrap  ─▶  zed · cla
 ```
 
 `mise bootstrap` is the engine. `config.toml` only declares tools and tasks;
-each task is a small script in `scripts/`, so no shell lives in the config.
+each task is a small script in `tasks/`, so no shell lives in the config.
 
 ## Make it yours
 
@@ -85,7 +85,7 @@ A tool that ships its own installer — add a script and a task, then list it in
 depends = ["zed", "claude", "skills", "hooks"]
 
 [tasks.zed]
-file = ".config/mise/scripts/zed.sh"
+file = ".config/mise/tasks/zed.sh"
 ```
 
 A skill — install with the CLI, then commit the lock:
@@ -100,7 +100,7 @@ cp ~/.agents/.skill-lock.json ~/.config/mise/skills-lock.json
 ```
 config.toml          tools, dotfiles, tasks
 skills-lock.json     skills, one pinned commit each
-scripts/             one file per task: zed, claude, hooks, skills, readme
+tasks/               one file per task: zed, claude, hooks, skills, readme
 startup.sh           new-machine entry point
 opencode/            OpenCode config
 .githooks/           pre-commit: keeps this README in sync
