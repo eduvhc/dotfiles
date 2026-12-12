@@ -76,3 +76,31 @@ EOF
   run login_node
   [ "$status" -eq 0 ]
 }
+
+@test "a commented-out export does not count as already fixed" {
+  cat >"$H/.bash_profile" <<'EOF'
+# export PATH="$HOME/.local/bin:$PATH"
+eval "$(mise activate bash --shims)"
+EOF
+
+  HOME="$H" "$ROOT/tasks/path"
+
+  [ "$(head -n 1 "$H/.bash_profile")" = 'export PATH="$HOME/.local/bin:$PATH"' ]
+  run login_node
+  [ "$status" -eq 0 ]
+}
+
+@test "an active export before activation is not duplicated" {
+  cat >"$H/.bash_profile" <<'EOF'
+# shellcheck shell=sh
+export PATH="$HOME/.local/bin:$PATH"
+eval "$(mise activate bash --shims)"
+EOF
+
+  HOME="$H" "$ROOT/tasks/path"
+
+  [ "$(head -n 1 "$H/.bash_profile")" = '# shellcheck shell=sh' ]
+  [ "$(grep -cF 'export PATH="$HOME/.local/bin' "$H/.bash_profile")" -eq 1 ]
+  run login_node
+  [ "$status" -eq 0 ]
+}

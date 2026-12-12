@@ -92,7 +92,7 @@ command -v foo || curl -fsSL https://example.com/install.sh | sh
 
 ```toml
 [tasks.bootstrap]
-depends = ["zed", "claude", "skills", "hooks"]
+depends = ["path", "zed", "claude", "skills", "hooks"]
 ```
 
 A skill — install with the CLI, then commit the lock:
@@ -114,11 +114,12 @@ tasks/               one file per task: path, zed, claude, hooks, skills, readme
 test/                bats regression tests + README generator check
 startup.sh           new-machine entry point
 opencode/            OpenCode config
-.githooks/           pre-commit: keeps this README in sync
+.github/             CI: tests and README check on Linux and macOS
+.githooks/           pre-commit: runs the tests and keeps this README in sync
 ```
 
 `mise run readme` regenerates the tool and skill lists; the pre-commit hook runs
-it for you and stages the result.
+the tests and this command for you, then stages the result.
 
 ## After the first run
 

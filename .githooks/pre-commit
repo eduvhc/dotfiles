@@ -2,10 +2,12 @@
 # Keep the tests passing and the generated lists in README.md in sync.
 set -eu
 ROOT=$(git rev-parse --show-toplevel) || exit 0
-command -v node >/dev/null 2>&1 || {
-  echo "README hook skipped: node is not on PATH." >&2
-  exit 0
-}
+for t in node bats; do
+  command -v "$t" >/dev/null 2>&1 || {
+    echo "pre-commit skipped: $t is not on PATH." >&2
+    exit 0
+  }
+done
 "$ROOT/tasks/test"
 node "$ROOT/tasks/readme"
 git add "$ROOT/README.md"
