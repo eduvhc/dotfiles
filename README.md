@@ -62,26 +62,28 @@ Anything mise can install lives in `config.toml` under `[tools]`, using any
 backend: `github:owner/repo`, `http:name` with a `url`, `npm:`, `pipx:`,
 `cargo:`, and so on.
 
-Tools that need a vendor installer (GUI apps, dmg-only releases) go in
-`custom-tools.txt`, one per line:
+Tools that need a vendor installer go straight into the bootstrap task in
+`config.toml`:
 
-```
-<check-command> <install-url> [shell]
+```toml
+[tasks.bootstrap]
+run = [
+  'command -v zed || curl -fsSL https://zed.dev/install.sh | sh',
+  'command -v claude || curl -fsSL https://claude.ai/install.sh | bash',
+  'sh "$HOME/.config/mise/scripts/install-skills.sh"',
+]
 ```
 
-`startup.sh` installs them and skips any whose command is already on `PATH`. To
-add one, add a line there.
+Add a line for each tool; `command -v` makes it idempotent.
 
 ## Layout
 
 ```
-config.toml              global mise config (tools, dotfiles)
+config.toml              global mise config (tools, dotfiles, tasks)
 startup.sh               new-machine entry point
 skills.txt               skill sources, pinned commits, optional subset
-custom-tools.txt         tools with vendor installers
 opencode/                OpenCode config
 scripts/install-skills.sh
-scripts/install-custom.sh
 ```
 
 `service.json` (the OpenCode server password) is generated on each machine and
