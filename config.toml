@@ -10,6 +10,9 @@ opencode = "latest"
 ripgrep = "latest"
 jq = "latest"
 
+[bootstrap.packages]
+"apt:build-essential" = "latest"
+
 [dotfiles]
 "~/.config/opencode/opencode.json" = { source = "opencode/opencode.json" }
 

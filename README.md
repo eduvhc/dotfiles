@@ -31,7 +31,8 @@ Adoption stops if `~/.config/mise` already holds a config or another repo; move 
 - `jq` — latest
 <!-- tools:end -->
 
-`zed` and `claude` come from their vendor installers, not mise.
+`zed` and `claude` come from their vendor installers, not mise. On Debian/Ubuntu,
+`build-essential` comes from apt so the Rust toolchain can link.
 
 **Shell** — mise activation for `bash` and `zsh`, so every shell picks the right versions.
 
