@@ -22,7 +22,7 @@ Needs `curl` (or `wget`) and `git`. Re-running is safe: every step checks before
 **Tools** installed by mise:
 
 <!-- tools:begin -->
-- `node` — 24
+- `node` — latest
 - `rust` — stable
 - `gh` — latest
 - `opencode` — latest

@@ -3,7 +3,7 @@
 # mise only changes what differs, so re-running is safe.
 
 [tools]
-node = "24"
+node = "latest"
 rust = "stable"
 gh = "latest"
 opencode = "latest"
